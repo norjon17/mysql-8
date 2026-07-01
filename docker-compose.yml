@@ -1,0 +1,20 @@
+services:
+  mysql-db:
+    image: mysql:8
+    container_name: mysql_server
+    restart: always
+    command: --mysql-native-password=ON
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    ports:
+      - "${MYSQL_PORT}:3306"
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+      - ./grant_all.sql:/docker-entrypoint-initdb.d/grant_all.sql
+      - ./backups:/backups
+
+volumes:
+  mysql_data:
